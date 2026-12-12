@@ -1,0 +1,6 @@
+# Struttura in calcestruzzo armato
+- Definisci assi, luci, nodi, estradossi e convenzione di computo dei giunti. Scegli componenti strutturali o architettonici nativi adatti alla release, materiale e attributi. La geometria del calcestruzzo non implica armatura modellata.
+- Fondazioni. Posiziona plinti rispetto all'asse del pilastro verificando eccentricità e piano di posa. Per travi rovesce, continue o platea controlla contorno, quota testa, spessori, raccordi e assenza di doppio volume.
+- Pilastri. Definisci sezione, punto di inserimento e rotazione. Collega base e sommità secondo il dettaglio nodo. Confronta coordinate ai due estremi. Per muri in c.a. controlla asse, lato di sviluppo, spessore, priorità e raccordi a T e L.
+- Travi. Usa campate fra nodi unici, allineamento e quota rispetto al solaio. Distingui altezza totale e ribasso. Per solai verifica verso dello spessore rispetto al piano, cavedi e bordi. Controlla con sezione trasversale e report del nodo dopo interazione dei componenti.
+- Prima della replica verifica volume netto del campione contro un calcolo per parti disgiunte. Se le priorità variano fra quadri o tipologie verifica il risultato reale, senza presupporre sottrazioni automatiche.

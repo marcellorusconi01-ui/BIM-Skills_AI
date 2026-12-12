@@ -1,0 +1,4 @@
+interface:
+  display_name: "Allplan Modeling"
+  short_description: "Modella in Allplan e verifica solidi e terreno"
+  default_prompt: "Usa $allplan-modeling per verificare dati e vincoli del modello prima di modificarlo."

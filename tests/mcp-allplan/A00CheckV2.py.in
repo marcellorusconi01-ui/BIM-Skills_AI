@@ -1,0 +1,43 @@
+import json,sys,time
+from pathlib import Path
+from collections import Counter
+import NemAll_Python_BaseElements as B
+import NemAll_Python_Geometry as G
+w=Path(@@WORK@@)
+def probe(ci):
+ req=w/(ver+"-request.json")
+ if not req.exists():return
+ msg=json.loads(req.read_text("utf8"))
+ if msg.get('tool')!='read_test_inventory' or msg.get('version')!=ver or msg.get('expiry',0)<time.time():return
+ try:
+  r=test(ci)
+ except Exception as e:
+  r={'error':type(e).__name__,'cause':str(e)[:200]}
+ r.update(python=sys.version.split()[0],version=ver)
+ ans=w/(ver+"-response.json")
+ tmp=ans.with_suffix('.tmp')
+ tmp.write_text(json.dumps(dict(nonce=msg["nonce"],result=r)),encoding="utf8")
+ tmp.replace(ans)
+
+from BaseScriptObject import BaseScriptObject, OnCancelFunctionResult
+from CreateElementResult import CreateElementResult
+ver='2027'
+root=Path(@@PROJECT@@)
+def test(ci):
+ a=inventario(ci,root,@@ACTIVE@@)
+ b=inventario(ci,root,@@ACTIVE@@)
+ if a!=b: raise RuntimeError("unstable")
+ data=dict(active=a["active"],counts=a["counts"],repeat=True)
+ try:inventario(ci,root.parent/'BIM_QA_NEGATIVE.prj',@@ACTIVE@@)
+ except RuntimeError:data['wrong_project_rejected']=True
+ try:inventario(ci,root,@@ACTIVE@@,[@@OTHER@@])
+ except RuntimeError:data['wrong_scope_rejected']=True
+ return data
+class A00CheckV2(BaseScriptObject):
+ def execute(self):return CreateElementResult()
+ def start_input(self):
+  try: probe(self.coord_input)
+  finally:self.coord_input.CancelInput()
+ def on_cancel_function(self):return OnCancelFunctionResult.CANCEL_INPUT
+def check_allplan_version(build_ele,version):return True
+def create_script_object(build_ele,script_object_data):return A00CheckV2(script_object_data)

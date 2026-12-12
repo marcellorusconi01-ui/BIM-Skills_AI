@@ -1,0 +1,3 @@
+# Derivati
+Verifica quadri sorgente, filtri layer, intervallo verticale, scala, stile di disegno e rappresentazione degli SmartParts. Per piante verifica porte, finestre, tratto di scala sopra taglio e linee nascoste. Per prospetti controlla verso di osservazione e profondità. Per sezioni definisci traccia, direzione, limiti e quadri di destinazione separati. Mantieni associatività quando supportata e aggiorna dopo variazione di prova.
+Quota riferimenti nativi quando disponibili. Distingui assi, grezzo e finito. Verifica catene parziali, totale, quote altimetriche e origine degli zeri. Confronta una misura nel modello e nel foglio, controlla testo e retini in stampa.

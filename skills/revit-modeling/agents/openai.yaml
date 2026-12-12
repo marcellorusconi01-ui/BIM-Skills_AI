@@ -1,0 +1,4 @@
+interface:
+  display_name: "Revit Modeling"
+  short_description: "Modella e verifica elementi nativi in Revit"
+  default_prompt: "Usa $revit-modeling per verificare dati e vincoli del modello prima di modificarlo."

@@ -1,0 +1,10 @@
+# Verifica dei file di consegna
+Concorda formato/versione, unità, origine, contenuto, filtri e schema con il destinatario. Esporta una sola volta per configurazione e revisione validate, verso un nuovo percorso. Verifica esistenza, dimensione, log e apertura con lettore indipendente. Confronta capisaldi, orientamento, estensione, numero di livelli, classi e quantità con l'origine, motivando aggregazioni e scomposizioni.
+- IFC. Verifica schema e requisiti di scambio, aggregazione spaziale, contenimento, mapping delle classi, GUID, proprietà e unità dei quantity set. Confronta almeno una sezione, aperture e un elemento per tipo critico. Valida con strumento IFC/IDS disponibile. Controlla georeferenziazione e stabilità GUID fra revisioni quando prevista.
+- DWG. Controlla spazio modello/carta, unità di inserimento, layer, retini, font, riferimenti esterni e lunghezza nota.
+- FBX. Verifica assi verticali, scala, normali, materiali e istanze. Non inferire semantica BIM dal rendering.
+- PDF. Controlla formato pagina, scala di stampa, clipping, spessori, numerazione e leggibilità.
+
+Per un primo filtro su IFC STEP usa [ifc_check.py](../scripts/ifc_check.py). Esegui `python scripts/ifc_check.py file.ifc IFC4 IfcWall=4 IfcSlab=1` con schema e conteggi effettivamente richiesti. Usa IfcOpenShell disponibile nel tuo interprete (test offline Python 3.15 con 0.9.0.post1). Conteggi includono sottoclassi. Controlla anche unicità e sintassi GlobalId delle radici e presenza di un progetto con unità di lunghezza. Esiti 0 controlli superati, 1 anomalie, 2 lettura o parametri invalidi. Non certifica geometria, conformità completa, correttezza delle unità o assenza di errori recuperati dal parser.
+
+Aggiungi `metres_per_unit=0.001` solo se il contratto richiede millimetri. Il fattore e le prime 12 Elevation dei piani convertite in metri servono al confronto iniziale. Non equivalgono alle trasformazioni degli elementi o alla quota geodetica. Confronta classi e quantità normalizzate anche quando cambiano le unità. Se manca un solaio, controlla il perimetro esportato, non aggiungere al totale un IFC separato senza controllare GUID e intersezioni.

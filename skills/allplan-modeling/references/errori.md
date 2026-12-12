@@ -1,0 +1,12 @@
+# Diagnosi da verificare sul caso concreto
+## Segnali e risposta
+- Esito positivo ma oggetto invisibile. Rileggi per identificatore e quadro. Controlla layer, stato quadro, scala, ingombro globale, offset e matrice ripetuta. Correggi la visibilità prima di reinserire.
+- Altezza errata dopo copia. Confronta coppia di livelli, piani locali, modalità assoluta/relativa e offset del componente. Ricollega il campione e controlla una sezione.
+- Booleana vuota. Distingui codice di errore, contatto e dimensione del risultato. Applica la scheda geometria. Se più overload falliscono per lo stesso motivo passa a sezione per facce o ricostruzione del profilo.
+- MCP rifiuta input. Confronta firma, campi obbligatori, serializzazione, enum e unità con un esempio della build. Riduci a un elemento senza campi facoltativi. Se manca la capacità passa al comando nativo o PythonPart supportato.
+- Timeout. Blocca il reinvio, verifica processo in attesa e documento coinvolto. Riconcilia chiavi e ID con lettura indipendente. Se completamento certo, riprendi solo i mancanti con lotti ridotti. Al secondo fallimento equivalente cambia canale verificato o consegna il caso minimo e lo stato parziale.
+
+## Riscontri su 2027-0-1 Student
+- Solaio con altezza e volume nulli. Nel caso osservato il quadro non restituiva livelli e il nome richiesto era assente. Controlla prima i riferimenti del quadro. Se la consegna ammette quote assolute, su copia definisci PlaneReferences con eAbsElevation inferiore e superiore, SetAbsBottomElevation e SetAbsTopElevation, poi SetThickness dello strato coerente e SetPlaneReferences del componente. Se il legame al piano è richiesto, correggi invece l'assegnazione nel Manager. Verifica MinMax della geometria, attributi e quantità. Un nuovo ID richiede riconciliazione di riferimenti e dipendenti.
+- Un errore di estrazione degli adattatori si è verificato dopo la generazione della geometria. Verifica prima cosa è rimasto e quale classe restituisce il servizio. Il recupero storico ha controllato l'assenza del solaio nello spazio previsto prima di inserirlo. Non replicare una cancellazione o un comando di creazione su un esito ambiguo.
+- Nel log di un foro solaio i limiti Z variavano da zero a estremi dell'ordine di 10³⁶. Valida XY rispetto al punto base e ricava l'estensione verticale dal taglio nell'host. Non considerare il box dell'operatore di foro come un solido fisico.

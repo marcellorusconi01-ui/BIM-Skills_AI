@@ -1,0 +1,4 @@
+interface:
+  display_name: "BIM Core"
+  short_description: "Controlla quote, dati BIM ed esportazioni"
+  default_prompt: "Usa $bim-core per verificare dati e vincoli del modello prima di modificarlo."

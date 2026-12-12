@@ -1,0 +1,13 @@
+# Architettura e oggetti
+1. Pareti e tramezze. Scegli asse e verso di sviluppo, strati con materiale, spessore, priorità e riferimenti verticali. Verifica angoli, incroci, raccordi al grezzo e lato finito. Per tetti definisci perimetro, gronda, falde e colmo, associa gli elementi al riferimento pertinente e controlla sezioni trasversali.
+2. Aperture. Sull'host corretto misura ascissa dallo spigolo dichiarato, luce, quota davanzale e architrave. Verifica profondità, intradosso e strati interessati. Per porta controlla soglia e battuta. Per finestra spalletta, telaio e lato esterno.
+3. Inserisci il serramento SmartPart compatibile nel vano già verificato. Scegli ancoraggio, senso di apertura e arretramento. Cambia la larghezza del vano campione su copia, verifica taglio, adattamento, pianta e prospetto. Se non segue, correggi l'associazione o i parametri esposti. Evita un secondo foro.
+4. Scale. Parti da dislivello finito e requisiti di passaggio. Scegli alzate intere, ripartisci rampe e pianerottoli, controlla pedate e arrivo. Crea il foro nel solaio pertinente e verifica altezza libera lungo la linea di cammino in sezione.
+5. Arredi. Usa oggetti di libreria con scala e punto di inserimento verificati. Controlla ingombri, aperture in movimento e percorsi. Conferma visibilità 2D/3D e conteggio per locale.
+
+## Lettura del campione
+Nel controllo 2027 conta Door e Window separatamente da Tier, Reveal e Sill. Il foro geometrico o un simbolo 2D non provano la presenza del serramento SmartPart. Nel caso storico si sono rilevati fori e rappresentazioni schematiche. Per una scala PythonPart verifica il parametro salvato, il numero di oggetti e la luce effettiva del foro. Dopo la copia di piano cerca anche solidi liberi coincidenti con componenti parametrici. Non eliminare automaticamente i candidati.
+
+**SmartPart verificato in 2027-0-1 Student.** Da Library seleziona un serramento compatibile e posalo nel vano già esistente. Dopo Chiudi controlla la richiesta successiva. Se appare “Copia punto inizio”, esci con Esc per terminare la serie. Rileggi WindowOpeningSmartPart_TypeUUID separatamente da Window_TypeUUID. Nella prova è comparso un solo SmartPart con numero di vani invariato dopo ricarica. La reazione a un cambio di larghezza resta da provare.
+
+Per una scala rettilinea con arrivo sul pavimento superiore conta N alzate e N−1 pedate. L'ultima pedata può terminare un'alzata sotto il piano di arrivo. Verifica lo sbarco con il solaio e la sezione prima di segnalare un errore d'altezza. Seleziona per tipo e nome esatto, perché anche una finitura del vano scala può contenere la parola “scala”.

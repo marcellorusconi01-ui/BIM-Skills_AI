@@ -1,0 +1,77 @@
+import json,sys,time
+from pathlib import Path
+from collections import Counter
+import NemAll_Python_BaseElements as B
+import NemAll_Python_Geometry as G
+w=Path(@@WORK@@)
+def probe(ci):
+ req=w/(ver+"-request.json")
+ if not req.exists():return
+ msg=json.loads(req.read_text("utf8"))
+ if msg.get('tool')!='read_test_inventory' or msg.get('version')!=ver or msg.get('expiry',0)<time.time():return
+ try:
+  r=test(ci)
+ except Exception as e:
+  r={'error':type(e).__name__,'cause':str(e)[:200]}
+ r.update(python=sys.version.split()[0],version=ver)
+ ans=w/(ver+"-response.json")
+ tmp=ans.with_suffix('.tmp')
+ tmp.write_text(json.dumps(dict(nonce=msg["nonce"],result=r)),encoding="utf8")
+ tmp.replace(ans)
+
+import NemAll_Python_AllplanSettings as S
+import NemAll_Python_IFW_Input as I
+ver='2024'
+root=Path(@@PROJECT@@)
+def test(ci):
+ files=B.DrawingFileService()
+ def verify():
+  if Path(S.AllplanPaths.GetCurPrjPath()).resolve()!=root.resolve():raise ValueError('project')
+  current=B.DrawingFileService.GetActiveFileNumber()
+  states=dict(files.GetFileState())
+  if current!=@@ACTIVE@@ or list(states)!=[@@ACTIVE@@]:raise ValueError('frame')
+  return str(states[@@ACTIVE@@])
+ def read():
+  state=verify()
+  doc=ci.GetInputViewDocument()
+  elems=B.ElementsSelectService.SelectAllElements(doc)
+  cnt=Counter(e.GetElementAdapterType().GetTypeName() for e in elems)
+  if verify()!=state:raise RuntimeError('state changed')
+  return state,dict(cnt)
+ a=read()
+ b=read()
+ if a!=b:raise RuntimeError('unstable')
+ res=dict(active=@@ACTIVE@@,state=a[0],counts=a[1],repeat=True,api={key:hasattr(B.DrawingFileService,key) for key in ['GetFullDrawingFileName','GetFileState','GetActiveFileNumber']})
+ res['enum']=hasattr(B,'DrawingFileLoadState')
+ res['active_code']=str(B.DrawingFileLoadState.ActiveForeground)
+ res['active_equals']=dict(files.GetFileState())[@@ACTIVE@@]==B.DrawingFileLoadState.ActiveForeground
+ try:inventario(ci,root.parent/'BIM_QA_NEGATIVE.prj',@@ACTIVE@@)
+ except RuntimeError:res['wrong_project_rejected']=True
+ try:inventario(ci,root,@@ACTIVE@@,[@@OTHER@@])
+ except RuntimeError:res['wrong_scope_rejected']=True
+ try:
+  res["matches_skill"]=inventario(ci,root,@@ACTIVE@@)["counts"]==a[1]
+ except Exception as e:res["skill_problem"]=str(e)[:165]
+ try:
+  x=G.Polyhedron3D.CreateCuboid(G.Point3D(0,0,0),G.Point3D(1000,1000,1000))
+  y=G.Polyhedron3D.CreateCuboid(G.Point3D(500,500,500),G.Point3D(1500,1500,1500))
+  ok,z=G.Intersect(x,y)
+  mm,_=G.CalcMinMax(z)
+  res['intersect']=[str(ok),[v for p in mm.Get() for v in (p.X,p.Y,p.Z)]]
+ except Exception as e:res['geometry']=str(e)[:185]
+ return res
+def check_allplan_version(build_ele,version):return True
+def create_element(build_ele,doc):return ([],None,None)
+def create_interactor(coord_input,pyp_path,show_pal_close_btn,str_table_service,build_ele_list,build_ele_composite,control_props_list,modify_uuid_list):
+ return QaRead24(coord_input)
+class QaRead24:
+ def __init__(self,ci):
+  self.ci=ci
+  probe(ci)
+  ci.InitFirstElementInput(I.InputStringConvert("QA 2024 inventario in sola lettura. ESC per uscire."))
+ def on_cancel_function(self):return True
+ def on_preview_draw(self):pass
+ def on_mouse_leave(self):pass
+ def process_mouse_msg(self,*args):return True
+ def on_control_event(self,event_id):pass
+ def on_value_input_control_enter(self):pass

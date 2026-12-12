@@ -1,0 +1,5 @@
+# Elaborati coordinati
+- Risolvi ViewFamilyType per ViewFamily. Crea ViewPlan per livello, controlla range e sottostante. Per ViewSection.CreateSection definisci BoundingBoxXYZ con base ortonormale, BasisZ di vista, BasisY verso alto e limiti locali ordinati. Per prospetti verifica ElevationMarker, indice libero e orientamento. Per View3D.CreateIsometric applica section box solo se richiesta.
+- Imposta template, scala, fase, disciplina, visibilità e ritaglio. Controlla cosa governa il template prima di cambiare proprietà. Verifica che il taglio attraversi elementi significativi e che il verso sia corretto.
+- Per quote lineari usa riferimenti geometrici validi e stabili in quella vista, Options.ComputeReferences quando necessario, ReferenceArray e linea di quota complanare coerente con le facce. Verifica valore e associazione dopo variazione su copia.
+- ViewSheet con cartiglio corretto e numero univoco. Verifica Viewport.CanAddViewToSheet prima di collocare. Per abachi usa ScheduleSheetInstance. Confronta ingombri inclusi titoli in coordinate foglio con area stampabile. Ispeziona PDF o anteprima.
